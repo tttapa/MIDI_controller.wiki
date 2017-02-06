@@ -6,12 +6,12 @@ The library currently has 4 classes: Analog, Digital, DigitalLatch, and Encoder.
 
 Each class has a set of functions, and a set of variables. Some are private, and are used inside the class, others are public, and can be called from outside of the class. More on classes [here](https://www.arduino.cc/en/Hacking/LibraryTutorial).
 
-The first step in using a class is creating a member of the class. This is mostly done before the setup, so you can use the member everywhere in the program.
+The first step in using a class is creating an instance of the class. This is mostly done before the setup, so you can use the instance everywhere in the program.
 
-For example, let's add a member 'potentiometer' of the class Analog:  
+For example, let's add an instance 'potentiometer' of the class Analog:  
 `Analog potentiometer(foo, bar, ... );` (Just ignore the foo-bar for now)
 
-Now that the member is created, we can use the functions of Analog on it, for example, the refresh function:  
+Now that the instance is created, we can use the functions of Analog on it, for example, the refresh function:  
 `potentiometer.refresh();`  
 
 For explanation of what the functions do and what they are made for, read following reference.
@@ -21,7 +21,7 @@ For explanation of what the functions do and what they are made for, read follow
 ## Analog
 The analog class is meant for analog inputs, like potentiometers and faders (or analog sensors that output a value between 0 and 5V). 
 
-### Creating a member
+### Creating an instance
 
 `Analog (byte pin, byte controller, byte channel, byte resolution);`
 
@@ -41,7 +41,7 @@ This function checks the input, and if it has changed since last time refresh wa
 
 `bank(byte pin, byte controller, byte channel);`
 
-This function enables you to use one analog input (together with a switch) for multiple controls. If the switch is in the OFF position, the controller and channel will be those that were defined during member creation, if the switch is in the ON position, the controller and channel will be those that were entered as arguments of this function.
+This function enables you to use one analog input (together with a switch) for multiple controls. If the switch is in the OFF position, the controller and channel will be those that were defined during instance creation, if the switch is in the ON position, the controller and channel will be those that were entered as arguments of this function.
 
 **pin** is the digital pin with the switch connected. The internal pull-up resistor will be enabled.
 
@@ -51,7 +51,7 @@ This function enables you to use one analog input (together with a switch) for m
 
 `detachBank();`
 
-This function disables the bank functionality that was set up with the bank function. The controller and channel will be ones that were defined during member creation, regardless of the state of the switch.
+This function disables the bank functionality that was set up with the bank function. The controller and channel will be ones that were defined during instance creation, regardless of the state of the switch.
 The pin of the switch defined in the bank function will be set as an input without pull-up resistor again.
 
 ### Constants
@@ -66,7 +66,7 @@ Analog\_bank\_example
 ## Digital
 The Digital class is meant for use with momentary pushbuttons. It sends a noteOn message when the button is pressed, and a noteOff message when the button is released. Connect your buttons between the input pin and the ground, the internal pull-up resistors will be used.
 
-### Creating a member
+### Creating an instance
 
 `Digital (byte pin, byte note, byte channel, byte velocity);`
 
@@ -86,7 +86,7 @@ This function checks the input, and if it has changed since last time refresh wa
 
 `bank(byte pin, byte note, byte channel);`
 
-This function enables you to use one button (together with a switch) for multiple controls. If the switch is in the OFF position, the note and channel will be those that were defined during member creation, if the switch is in the ON position, the note and channel will be those that were entered as arguments of this function.
+This function enables you to use one button (together with a switch) for multiple controls. If the switch is in the OFF position, the note and channel will be those that were defined during instance creation, if the switch is in the ON position, the note and channel will be those that were entered as arguments of this function.
 
 **pin** is the digital pin with the switch connected. The internal pull-up resistor will be enabled.
 
@@ -96,7 +96,13 @@ This function enables you to use one button (together with a switch) for multipl
 
 `detachBank();`
 
-This function disables the bank functionality that was set up with the bank function. The note and channel will be the ones that were defined during member creation, regardless of the state of the switch. The pin of the switch defined in the bank function will be set as an input without pull-up resistor again.
+This function disables the bank functionality that was set up with the bank function. The note and channel will be the ones that were defined during instance creation, regardless of the state of the switch. The pin of the switch defined in the bank function will be set as an input without pull-up resistor again.
+
+### Variables
+
+`bool invert`
+
+False by default. If you set it to `true`, a digital high (switch open) will send a note on message, and a digital low (switch closed) will send a note off message.
 
 ### Constants
 
@@ -106,13 +112,14 @@ None.
 
 Digital\_example  
 Digital\_bank\_example  
+Digital\_example\_invert
 
 ## DigitalLatch
 The DigitalLatch class is meant to be used with toggle switches, that are not momentary. It sends both a noteOn and a noteOff message, every time the state changes. The delay between the on and off message can be set. If the state changes before the delay has finished, the noteOff message is sent anyway, and another 'pulse' is started: another noteOn message is sent, and after the set delay, the noteOff message is sent as well.
 This class is useful if you want to use the 'mute' or 'solo' buttons in your software with non-momentary toggle switches. If you switch on the switch, the appropriate track is muted, when you switch the switch off again, the track will be un-muted, for example. 
 Connect your switches between the input pin and the ground, the internal pull-up resistors will be used. 
 
-### Creating a member
+### Creating an instance
 
 `DigitalLatch (byte pin, byte note, byte channel, byte velocity, int delay);`
 
@@ -134,7 +141,7 @@ This function checks the input, and it sends the appropriate message, as explain
 
 `bank(byte pin, byte note, byte channel);`
 
-This function enables you to use one switch (together with a bank switch) for multiple controls. If the bank switch is in the OFF position, the note and channel will be those that were defined during member creation, if the bank switch is in the ON position, the note and channel will be those that were entered as arguments of this function.
+This function enables you to use one switch (together with a bank switch) for multiple controls. If the bank switch is in the OFF position, the note and channel will be those that were defined during instance creation, if the bank switch is in the ON position, the note and channel will be those that were entered as arguments of this function.
 
 **pin** is the digital pin with the switch connected. The internal pull-up resistor will be enabled.
 
@@ -144,7 +151,7 @@ This function enables you to use one switch (together with a bank switch) for mu
 
 `detachBank();`
 
-This function disables the bank functionality that was set up with the bank function. The note and channel will be the ones that were defined during member creation, regardless of the state of the switch. The pin of the switch defined in the bank function will be set as an input without pull-up resistor again.
+This function disables the bank functionality that was set up with the bank function. The note and channel will be the ones that were defined during instance creation, regardless of the state of the switch. The pin of the switch defined in the bank function will be set as an input without pull-up resistor again.
 
 ### Constants
 
@@ -160,7 +167,7 @@ This library is meant to use with a quadrature encoder. It requires [PJRC's Enco
 It sends relative messages. The way negative values are handled can be changed, because it depends on the software you're using.  
 Connect the common pin of the encoder to the ground, the internal pull-up resistors will be used.
 
-### Creating a member
+### Creating an instance
 
 `RotaryEncoder(byte pin1, byte pin2, byte controller, byte channel, int speedMultiply, byte pulsesPerStep, byte mode);`
 
@@ -207,39 +214,55 @@ Third mode for relative MIDI messages. Define +1 as 1, and -1 as 127. We can con
 
 Encoder_example
 
-## sendMidi.h
-This is not a class, it's just two functions.  
-It automatically finds out what Arduino you are using, and chooses the right settings to send a MIDI message over USB. (NOTE: it is already automatically included if you include the MIDI_controller library, since the classes rely on it for MIDI communication, so you don't have to include it manually.)
+## USBMidi
+This is the class for MIDI communication.
+It automatically finds out what Arduino you are using, and chooses the right settings to send a MIDI message over USB. 
+
+### Creating an instance
+
+You don't have to create one, you can just use the readily available `USBMidiController` object.
 
 ### Functions
 
-`setupMidi(byte ledPin, delay);`
+`send(byte message, byte channel, byte data1, byte data2);`
 
-Sets up the MIDI connection. Run once in setup.
+Sends a 3-byte MIDI message over USB.
 
-**ledPin** is the pin with the LED connected. Usually this is 13. The LED will blink every time a message is sent. If you don't want this, or if you want to use all your pins as inputs, use 'NO_BLINK'.
+**message** is the first nibble of the message: the MIDI voice message (e.g. 0x90 for note on)
 
-**delay** is the delay (in milliseconds) to add after every message that sent. 5 or 10ms works fine. Increase for stability, decrease for faster response. Use 'NO_DELAY' to continue as soon as the message is sent, without delay. (NOTE: it is normal for the 'blink led' to become very dim if you use short or no delay, this is just because the on-time is very short.)
+**channel** is the MIDI channel, a number from 1 to 16.
 
-`sendMidi(byte messageType, byte channel, byte data1, [byte data2]);`
+**data1** is the first data byte (7-bits)
 
-Sends a MIDI message.
+**data2** is the second data byte (7-bits)
 
-**messageType** is the type of message, like noteOn, noteOff or CC (0x90, 0x80 and 0xB0 respectively). 
+`send(byte message, byte channel, byte data);`
 
-**channel** is the MIDI channel. This is a 4-bit number as well.
+Sends a 2-byte MIDI message over USB.
 
-**data1** is the first data byte. This is a 7-bit number.
+**message** is the first nibble of the message: the MIDI voice message (e.g. 0xC0 for program change)
 
-**data2** is the second data byte. This is also a 7-bit number. This is optional: some MIDI messages consist of only two bytes (status + data1).
+**channel** is the MIDI channel, a number from 1 to 16.
+
+**data** is the data byte (7-bits)
+
+`setDelay(int delay);`
+
+Sets the delay between two messages, to prevent an overflow of data on the connection, and to get a nice blinking effect of the LED. 10-20ms works fine.
+
+**delay** is the delay in milliseconds.
+
+`blink(byte pin)`
+
+Blinks the LED on every MIDI message. Helps for debuggin, and is aesthetically pleasing.
+
+**pin** is the digital pin with the LED connected (pin 13 on most boards).
+
+`noBlink();`
+
+Disables the blinking effect. You don't need to call this function explicitly, the blinking is disabled by default.
 
 ### Constants
-
-`NO_BLINK`
-The LED will blink not blink when a message is sent. The LED pin will not be set as output.
-
-`NO_DELAY`  
-No delay will be added after the message is sent.
 
 `NOTE_ON`  
 Message type: 0x90, use to turn on a note. Use NOTE_OFF or send again with velocity = 0 to turn off again.
