@@ -35,6 +35,12 @@ The analog class is meant for analog inputs, like potentiometers and faders (or 
 
 ### Functions
 
+`average(size_t samples);`
+
+This enables averaging of the analog input to get smoother controls and to minimize noise. 
+
+**samples** is the length of the ring buffer, in other words, the number of samples that are used to calculate the average value. 8 samples seems to work fine on an Arduino UNO / Leonardo, you may want to increase the buffer length on faster boards, like Teensies.
+
 `refresh();`
 
 This function checks the input, and if it has changed since last time refresh was called, it sends the new value over MIDI (on the predefined controller number and channel).
