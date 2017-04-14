@@ -39,7 +39,7 @@ The analog class is meant for analog inputs, like potentiometers and faders (or 
 
 This enables averaging of the analog input to get smoother controls and to minimize noise. 
 
-**samples** is the length of the ring buffer, in other words, the number of samples that are used to calculate the average value. 8 samples seems to work fine on an Arduino UNO / Leonardo, you may want to increase the buffer length on faster boards, like Teensies.
+**samples** is the length of the ring buffer, in other words, the number of samples that are used to calculate the average value. 8 samples seems to work fine on an Arduino UNO / Leonardo, you may want to increase the buffer length on faster boards, like Teensies. Keep in mind that longer buffers use more RAM and add latency.  
 
 `refresh();`
 
