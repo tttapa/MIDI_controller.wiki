@@ -71,9 +71,9 @@ None.
 ### Examples
 
 Analog\_example  
-Analog\_bank\_example
-Analog\_array\_example
-Analog\_map\_example
+Analog\_bank\_example  
+Analog\_array\_example  
+Analog\_map\_example  
 
 ## ControlChange
 The ControlChange class is very similar to the Analog class, but instead of taking input from an analog pin, you can provide the input yourself. This means that you can use data from digital sensors or analog multiplexers, for example.
@@ -94,12 +94,12 @@ This enables averaging of the input values to get smoother controls and to minim
 
 **samples** is the length of the ring buffer, in other words, the number of samples that are used to calculate the average value. 8 samples seems to work fine on an Arduino UNO / Leonardo, you may want to increase the buffer length on faster boards, like Teensies. Keep in mind that longer buffers use more RAM and add latency.  
 
-`refresh(byte input);`
+`refresh(byte input);`  
 `refresh(float input);`
 
 This function checks the input, and if it has changed since last time refresh was called, it sends the new value over MIDI (on the predefined controller number and channel).
 
-byte **input** is a 7-bit unsigned integer (from 0 to 127) that can be sent over MIDI directly.
+byte **input** is a 7-bit unsigned integer (from 0 to 127) that can be sent over MIDI directly.  
 float **input** is a floating point number between 0.0 and 1.0. (It will be mapped to a 7-bit number before sending over MIDI.)
 
 `bank(byte pin, byte controller, byte channel);`
