@@ -57,12 +57,12 @@ DigitalCC::~DigitalCC() {  // Destructor
   ExtIO::pinMode(pin, INPUT);  // make it a normal input again, without the internal pullup resistor.
 }
 
-void DigitalCC::invert()  // Invert the button state (send Note On event when released, Note Off when pressed)
+void DigitalCC::invert()  // Invert the button state
 {
   invertState = true;
 }
 
-void DigitalCC::refresh() {  // Check if the button state changed, and send a MIDI Note On or Off accordingly
+void DigitalCC::refresh() {  // Check if the button state changed, and send a MIDI CC accordingly
   bool state = ExtIO::digitalRead(pin) ^ invertState;  // read the button state and invert it if "invert" is true
 
   if (millis() - prevBounceTime > debounceTime)
