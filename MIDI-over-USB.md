@@ -1,3 +1,9 @@
+This page has been moved to [Control Surface: MIDI over USB](https://tttapa.github.io/Control-Surface-doc/Doxygen/d8/d4a/md_pages_MIDI-over-USB.html).
+
+---
+
+<details><summary>Old content ...</summary>
+
 # MIDI over USB
 There are some differences in MIDI over USB implementation between different types of Arduino-compatible boards.
  
@@ -44,3 +50,4 @@ Whereas the ATmega16U2 chip is programmable, most other USB-to-TTL chips are sin
 These chips include FTDI chips (Nano and Duemilanove) and the CH340G or CP2102 (both very popular on Chinese "Arduino" clones).  
 While MIDI over USB is not supported on these boards, you can still use Hairless. Just instantiate a `HairlessMIDI_Interface` at the top of your sketch.    
 
+</details>
